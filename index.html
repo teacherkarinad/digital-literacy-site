@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אוריינות דיגיטלית</title>
+<meta name="description" content="אתר הקורס אוריינות דיגיטלית: שיעורים וחומרים, כלים, נהלים ופרויקט גמר.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="אוריינות דיגיטלית">
+<meta property="og:description" content="אתר הקורס: שיעורים, חומרים וכלים. ימי חמישי 17:30–20:45 ב-Zoom.">
+<meta property="og:url" content="https://teacherkarinad.github.io/digital-literacy-site/">
+<meta property="og:image" content="https://teacherkarinad.github.io/digital-literacy-site/og-image.png">
+<meta name="twitter:image" content="https://teacherkarinad.github.io/digital-literacy-site/og-image.png">
+<link rel="canonical" href="https://teacherkarinad.github.io/digital-literacy-site/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and friendly for adult students
+   IDEA a transit line map: each lesson is a station on one route
+   PICTURE the winding lesson route on a deep green field, a friendly robot and drifting neurons
+   COLOUR deep green ground, white, lime-white for done, coral for today/next
+   TYPE Rubik 700 headings + Assistant text
+   LAYOUT home = title, facts panel, map; icon nav switches to lessons grid, rules, project */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1613);--ink:light-dark(#10201c,#e8f1ee);--mute:light-dark(#4b5d58,#a9bcb6);--line:light-dark(#d6e2de,#24372f);--card:light-dark(#f3f8f6,#13221d);--green:#00463c;--lime:#e6f5c8;--link:light-dark(#00594c,#8fe0c8);--num:light-dark(#00463c,#8fe0c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Assistant,Arial,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}main>section{flex:1}
+h2[tabindex]:focus{outline:none}
+h1,h2,h3{font-family:Rubik,Arial,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:#fff;color:#000;padding:10px 16px;z-index:50;font-weight:700}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;border-bottom:1px solid #0b5a4d}
+.top .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 1.05rem Rubik,Arial,sans-serif;margin-inline-end:auto;min-height:48px}
+.brand img{height:46px;width:auto;max-width:170px;background:#fff;padding:6px 12px;border-radius:12px}
+.brand .mark{flex:none}
+.top nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.top nav a,.a11y-btn{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:56px;justify-content:center;padding:6px 10px;border-radius:12px;color:#fff;text-decoration:none;font:600 .9rem Assistant,Arial,sans-serif;background:transparent;border:0;cursor:pointer}
+.top nav a:hover,.a11y-btn:hover{background:#0b5a4d}
+.top nav a[aria-current=page]{background:var(--lime);color:var(--green)}
+.top svg{flex:none}
+@media(max-width:560px){.top .wrap{justify-content:space-between}.brand{width:100%;margin:0}.top nav a,.a11y-btn{min-width:52px;padding:6px 4px;font-size:.85rem}}
+</style>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#" id="brand"><svg class="mark" width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#e6f5c8" stroke-width="3"/><circle cx="14" cy="14" r="5" fill="#ff6f59"/></svg><span>אוריינות דיגיטלית</span></a>
+  <nav aria-label="ניווט ראשי"><ul>
+   <li><a href="#lessons" data-nav="lessons"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/></svg>שיעורים</a></li>
+   <li><a href="#rules" data-nav="rules"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>נהלים</a></li>
+   <li><a href="#tools" data-nav="tools"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 015-5l-2.5 2.5.5 2 2 .5 2.5-2.5a4 4 0 01-5 5L9 17a2.1 2.1 0 01-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 20l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>כלים</a></li>
+   <li><a href="#project" data-nav="project"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5h12l-2.5 4.5 2.5 4.5H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>פרויקט</a></li>
+   <li><button class="a11y-btn" id="a11yOpen" aria-haspopup="dialog" aria-controls="a11yPanel" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.2" fill="currentColor"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>נגישות</button></li>
+  </ul></nav>
+ </div>
+</header>
+
+<style>
+.panel{position:fixed;z-index:40;top:84px;inset-inline-end:max(5vw,16px);width:min(340px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:2px solid var(--green);border-radius:14px;padding:18px;box-shadow:0 12px 30px #0004}
+.panel h2{font-size:1.25rem;margin-bottom:12px}
+.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 .95rem Assistant,Arial,sans-serif;cursor:pointer;padding:6px 8px}
+.panel button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.panel .row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.panel .row span{flex:1;font-weight:600}
+.panel .row button{width:44px;font-size:1.2rem}
+.panel .foot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;align-items:center}
+</style>
+<div class="panel" id="a11yPanel" role="dialog" aria-modal="false" aria-labelledby="a11yTitle" hidden>
+ <h2 id="a11yTitle">התאמות נגישות</h2>
+ <div class="row"><span>גודל טקסט: <b id="fsVal">100%</b></span><button id="fsDown" aria-label="הקטנת טקסט">−</button><button id="fsUp" aria-label="הגדלת טקסט">+</button></div>
+ <div class="grid">
+  <button data-opt="hc" aria-pressed="false">ניגודיות גבוהה</button>
+  <button data-opt="ul" aria-pressed="false">הדגשת קישורים</button>
+  <button data-opt="rf" aria-pressed="false">גופן קריא</button>
+  <button data-opt="sp" aria-pressed="false">ריווח שורות</button>
+  <button data-opt="nm" aria-pressed="false">עצירת אנימציות</button>
+  <button data-opt="bc" aria-pressed="false">סמן גדול</button>
+ </div>
+ <div class="foot"><button id="a11yReset">איפוס הגדרות</button><a href="#accessibility" id="a11yStmt">הצהרת נגישות</a></div>
+</div>
+
+<main id="main" tabindex="-1">
+<style>
+.hero{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.neuro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.ttl{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
+.ttl h1{font-size:clamp(2.3rem,5.4vw,3.6rem);letter-spacing:-.02em}
+.bot{flex:none;width:clamp(96px,12vw,150px);height:auto;transition:transform .25s ease-out}
+.bot:hover .sig{animation-duration:1.4s}
+.bot:hover .nd{fill:#8fe0c8}
+.bot .nd{animation:nd 3s ease-in-out infinite}
+.bot .sig{stroke-dasharray:30 400;stroke-dashoffset:430;animation:sig 4s linear infinite}
+@keyframes nd{50%{fill:#8fe0c8}}
+@keyframes sig{to{stroke-dashoffset:0}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2b6b5f;border-radius:14px;overflow:hidden;margin:0}
+.facts div{background:#0a5146;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.facts svg{flex:none;color:var(--lime)}
+.facts dt{font-size:.875rem;color:#bfe0d6}
+.facts dd{margin:0;font-weight:700;font-size:1.05rem;white-space:nowrap}
+.maph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-top:40px}
+.maph h2{font-size:1.35rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:#d9ece6}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:6px}
+.map{position:relative;margin-top:8px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map ol{list-style:none;margin:0;padding:0}
+.st{position:absolute;text-align:center;transform:translateX(-50%)}
+.st a,.st .stop{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-decoration:none;border-radius:10px;padding:2px 4px}
+.st a:hover .dot{transform:scale(1.08)}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 1.05rem Rubik,Arial,sans-serif;background:var(--green);border:5px solid #6fa89b;color:#fff;transition:transform .2s}
+.done .dot{background:var(--lime);border-color:var(--lime);color:var(--green)}
+.now .dot{background:#ff6f59;border-color:#fff;box-shadow:0 0 0 6px #ff6f5955;animation:pulse 2.4s ease-in-out infinite}
+.gap .dot{border-style:dashed;background:transparent;width:34px;height:34px;margin-block:7px;border-width:3px}
+.end .dot{border-radius:12px;background:var(--lime);border-color:var(--lime);color:var(--green)}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #ff6f5922}}
+.d{font-weight:700;white-space:nowrap;font-size:.95rem}
+.lbl{font-size:.85rem;color:#d9ece6}
+.here{display:inline-block;background:#ff6f59;color:#fff;font-weight:700;font-size:.8rem;border-radius:10px;padding:0 8px}
+@media(max-width:820px){.head{grid-template-columns:1fr}}
+@media(max-width:420px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="hero band" id="v-home" data-view aria-labelledby="h1">
+ <canvas class="neuro" id="neuro" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="head">
+   <div class="ttl">
+    <svg class="bot" viewBox="0 0 160 168" aria-hidden="true">
+     <circle cx="80" cy="84" r="74" fill="none" stroke="#2b6b5f" stroke-width="1.5"/>
+     <circle cx="80" cy="84" r="58" fill="#0a5146"/>
+     <g stroke="#6fa89b" stroke-width="1.4" opacity=".8"><line x1="80" y1="22" x2="124" y2="40"/><line x1="124" y1="40" x2="142" y2="84"/><line x1="142" y1="84" x2="124" y2="128"/><line x1="124" y1="128" x2="80" y2="146"/><line x1="80" y1="146" x2="36" y2="128"/><line x1="36" y1="128" x2="18" y2="84"/><line x1="18" y1="84" x2="36" y2="40"/><line x1="36" y1="40" x2="80" y2="22"/><line x1="80" y1="22" x2="80" y2="62"/><line x1="124" y1="40" x2="80" y2="62"/><line x1="36" y1="40" x2="80" y2="62"/><line x1="80" y1="62" x2="80" y2="84"/><line x1="80" y1="84" x2="104" y2="96"/><line x1="80" y1="84" x2="56" y2="96"/><line x1="104" y1="96" x2="142" y2="84"/><line x1="104" y1="96" x2="124" y2="128"/><line x1="56" y1="96" x2="18" y2="84"/><line x1="56" y1="96" x2="36" y2="128"/><line x1="104" y1="96" x2="80" y2="146"/><line x1="56" y1="96" x2="80" y2="146"/><line x1="80" y1="62" x2="104" y2="96"/><line x1="80" y1="62" x2="56" y2="96"/><line x1="124" y1="40" x2="104" y2="96"/><line x1="36" y1="40" x2="56" y2="96"/></g>
+     <g fill="none" stroke="#ff6f59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="sig" d="M80 22 L80 62 L80 84 L104 96 L142 84" style="animation-delay:0.0s"/><path class="sig" d="M18 84 L56 96 L80 84 L104 96 L124 128" style="animation-delay:1.3s"/><path class="sig" d="M80 146 L56 96 L80 62 L124 40" style="animation-delay:2.6s"/></g>
+     <g fill="#e6f5c8"><circle class="nd" cx="80" cy="22" r="5" style="animation-delay:0.00s"/><circle class="nd" cx="124" cy="40" r="5" style="animation-delay:0.37s"/><circle class="nd" cx="142" cy="84" r="5" style="animation-delay:0.74s"/><circle class="nd" cx="124" cy="128" r="5" style="animation-delay:1.11s"/><circle class="nd" cx="80" cy="146" r="5" style="animation-delay:1.48s"/><circle class="nd" cx="36" cy="128" r="5" style="animation-delay:1.85s"/><circle class="nd" cx="18" cy="84" r="5" style="animation-delay:2.22s"/><circle class="nd" cx="36" cy="40" r="5" style="animation-delay:2.59s"/><circle class="nd" cx="80" cy="62" r="5" style="animation-delay:2.96s"/><circle class="nd" cx="104" cy="96" r="5" style="animation-delay:0.33s"/><circle class="nd" cx="56" cy="96" r="5" style="animation-delay:0.70s"/><circle class="nd" cx="80" cy="84" r="7" style="animation-delay:1.07s"/></g>
+    </svg>
+    <h1 id="h1">אוריינות דיגיטלית</h1>
+   </div>
+   <dl class="facts">
+    <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><dt>מפגשים</dt><dd>ימי חמישי</dd></span></div>
+    <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><dt>שעות</dt><dd>17:30–20:45</dd></span></div>
+    <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><dt>מרצה</dt><dd>קארינה דרור</dd></span></div>
+    <div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l6-3v10l-6-3z" fill="currentColor"/></svg><span><dt>מיקום</dt><dd>Zoom</dd></span></div>
+   </dl>
+  </div>
+  <style>
+  .search{position:relative;margin-top:32px;max-width:720px}
+  .search label{display:block;font-weight:700;margin-bottom:8px}
+  .sbox{display:flex;align-items:center;gap:10px;background:#fff;color:#10201c;border-radius:28px;padding:0 18px;min-height:56px;box-shadow:0 8px 24px #0003}
+  .sbox svg{flex:none;color:#00463c}
+  .sbox input::-webkit-search-cancel-button{display:none}
+  .sbox input{flex:1;border:0;outline:0;background:transparent;font:1.0625rem Assistant,Arial,sans-serif;color:#10201c;min-height:52px}
+  .sbox:focus-within{outline:3px solid #ff6f59;outline-offset:2px}
+  .sbox button{border:0;background:none;color:#4b5d58;font-size:1.4rem;cursor:pointer;min-width:44px;min-height:44px}
+  .hits{list-style:none;margin:8px 0 0;padding:6px;background:#fff;border-radius:18px;box-shadow:0 12px 30px #0004;position:absolute;inset-inline:0;z-index:5;max-height:360px;overflow:auto}
+  .hits a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;color:#10201c;text-decoration:none;min-height:48px}
+  .hits a:hover,.hits a:focus-visible{background:#e6f5c8;outline:0}
+  .hits small{color:#4b5d58;white-space:nowrap}
+  .hits .none{padding:12px 14px;color:#4b5d58}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips a{color:#fff;text-decoration:none;border:1px solid #6fa89b;border-radius:18px;padding:6px 14px;font-weight:600;font-size:.95rem}
+  .chips a:hover{background:#0b5a4d}
+  html.hc .sbox,html.hc .hits{background:#000;color:#fff;border:2px solid #fff}html.hc .sbox input,html.hc .hits a{color:#fff}
+  </style>
+  <div class="search" role="search">
+   <label for="q">חיפוש באתר</label>
+   <div class="sbox"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="לדוגמה: שיעור 1, ChatGPT, נוכחות, הקלטה" aria-describedby="qHelp" aria-controls="hits">
+    <button id="qClear" type="button" aria-label="ניקוי החיפוש" hidden>×</button></div>
+   <span id="qHelp" class="sr">התוצאות מופיעות מתחת לשדה בזמן ההקלדה</span>
+   <ul class="hits" id="hits" hidden></ul>
+   <p class="sr" id="hitsMsg" aria-live="polite"></p>
+   <div class="chips"><a href="#lessons">שיעורים</a><a href="#tools">כלים</a><a href="#rules">נהלים</a><a href="#project">פרויקט גמר</a></div>
+  </div>
+  <div class="maph"><h2 id="mapH">מפת השיעורים</h2>
+   <div class="legend" aria-hidden="true"><span><i style="background:#e6f5c8"></i>התקיים</span><span><i style="background:#ff6f59"></i>היום / הבא</span><span><i style="border:3px solid #6fa89b"></i>עתידי</span></div>
+  </div>
+  <nav class="map" id="map" aria-labelledby="mapH"><svg id="mapSvg" aria-hidden="true"></svg><ol id="route"></ol></nav>
+ </div>
+</section>
+
+<style>
+.page-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
+.page-h h2{font-size:clamp(2rem,4vw,2.75rem);letter-spacing:-.02em}
+.page-h p{margin:6px 0 0;color:var(--mute)}
+.upd{display:inline-block;font:600 .85rem Assistant,Arial,sans-serif;border-radius:10px;padding:2px 12px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.tile{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1;min-height:170px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--link)}
+.tile .n{font:700 clamp(2.6rem,5vw,3.4rem)/1 Rubik,Arial,sans-serif;color:var(--num)}
+.tile .k{font-size:.95rem;color:var(--mute)}
+.tile .dt{font-weight:700;white-space:nowrap}
+.tile .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tile.done{background:var(--green);border-color:var(--green);color:#fff}.tile.done .n{color:var(--lime)}.tile.done .k{color:#cfe6de}
+.tile.now{border:2px solid #ff6f59}
+.tile.off{background:transparent;border-style:dashed;color:var(--mute)}
+.tag{font:600 .8rem Assistant,Arial,sans-serif;border-radius:10px;padding:1px 10px;background:var(--line);color:var(--ink);white-space:nowrap}
+.tag.now{background:#ff6f59;color:#fff}
+.tag.ok{background:var(--lime);color:var(--green)}
+</style>
+<section class="band" id="v-lessons" data-view hidden aria-labelledby="lessonsH">
+ <div class="wrap">
+  <div class="page-h">
+   <div><h2 id="lessonsH" tabindex="-1">שיעורים</h2><p>לחצו על שיעור כדי להיכנס לחומרים שלו. החומרים עולים בסוף כל שיעור, וההקלטה ביום ראשון שאחריו.</p></div>
+   <span class="upd">עודכן לאחרונה: <b class="updd"></b></span>
+  </div>
+  <ul class="tiles" id="tiles"></ul>
+ </div>
+</section>
+
+<style>
+.crumb{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-bottom:8px}
+.lhead{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;margin-bottom:28px}
+.lhead .n{font:700 clamp(3.5rem,8vw,5rem)/.9 Rubik,Arial,sans-serif;color:var(--num)}
+.lhead h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+.lhead p{margin:4px 0 0;color:var(--mute)}
+.lhead p b{color:var(--ink);white-space:nowrap}
+.mat{background:var(--card);border-radius:18px;padding:22px;max-width:820px}
+.mat h3{font-size:1.2rem;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mat li a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.mat li a:hover{border-color:var(--link)}
+.mat li svg{flex:none;color:var(--link)}
+.mat p{margin:0;color:var(--mute)}
+.mat .sum{color:var(--ink);margin-bottom:14px}
+.empty{display:flex;align-items:center;gap:16px}
+.empty svg{flex:none}
+.blk{max-width:980px;margin-top:36px}
+.blk>h3,.blk summary{font:700 1.35rem Rubik,Arial,sans-serif;margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:14px}
+.tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:3.3rem;width:3px;background:var(--line);border-radius:2px}
+.tl li{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:14px;align-items:start;position:relative}
+.tl .y{font:700 .95rem Rubik,Arial,sans-serif;white-space:nowrap;background:var(--green);color:#fff;border-radius:14px;padding:4px 0;text-align:center;position:relative;z-index:1}
+.tl li:last-child .y{background:#ff6f59}
+.tl li.w .y{background:#6f8fa8}
+.bots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.bots a{display:flex;flex-direction:column;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:64px}
+.bots a:hover{border-color:var(--link)}
+.bots a span[dir]{color:var(--link);font-size:.9rem;text-align:end}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start;background:var(--card);border-radius:18px;padding:18px}
+.steps li>div{position:relative;padding-inline-start:3.2rem}
+.steps li>div::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font:700 1.1rem Rubik,Arial,sans-serif}
+.steps b{font-size:1.1rem}
+.steps p{margin:4px 0 0;color:var(--mute)}
+.steps li:not(:has(figure)){grid-template-columns:1fr}
+.steps figure{margin:0}
+.note{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-inline-start:4px solid #ff6f59;border-radius:12px;padding:12px 14px}
+.note b{font-size:1rem}
+.note p{color:var(--ink)!important;margin:4px 0 0}
+.note ul{margin:6px 0 0;padding-inline-start:1.2em}
+.steps .note li{display:list-item;background:none;padding:0;border-radius:0;counter-increment:none;margin-bottom:2px}
+.steps img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.letter{background:var(--card);border-radius:18px;padding:18px 20px}
+.letter summary{cursor:pointer;margin:0;min-height:44px;display:flex;align-items:center}
+.paper{white-space:pre-line;background:#fff;color:#111;border-radius:10px;padding:clamp(18px,4vw,40px);margin-top:12px;font:16px/1.7 David,"Times New Roman",serif;max-width:680px;border:1px solid var(--line)}
+.copy{margin-top:12px;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1rem Assistant,Arial,sans-serif;cursor:pointer}
+@media(max-width:700px){.steps li{grid-template-columns:1fr}}
+html.hc .steps li,html.hc .letter,html.hc .bots a{border:2px solid #fff}html.hc .tl .y,html.hc .steps li>div::before{background:#ffeb3b!important;color:#000}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:24px;max-width:820px}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);text-decoration:none;font-weight:700;color:var(--ink)}
+.pn a:hover{border-color:var(--link)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-recording" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l6-3v10l-6-3z" fill="currentColor"/></symbol>
+ <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v4m-4 0h8" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-task" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<section class="band" id="v-lesson" data-view hidden aria-labelledby="lessonT">
+ <div class="wrap" id="lessonBox"></div>
+</section>
+
+<style>
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:2.75rem minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:16px;padding:18px}
+.rules li::before{content:counter(r);font:700 1.25rem Rubik,Arial,sans-serif;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff}
+.rules b{display:block;font-size:1.1rem}
+</style>
+<section class="band" id="v-rules" data-view hidden aria-labelledby="rulesH">
+ <div class="wrap">
+  <div class="page-h"><div><h2 id="rulesH" tabindex="-1">נהלי הקורס</h2><p>כדאי לקרוא לפני השיעור הראשון.</p></div></div>
+  <ol class="rules">
+   <li><div><b>נוכחות חובה של 85% לפחות</b>מסך שעות הקורס.</div></li>
+   <li><div><b>הלימודים מתקיימים בזום בלבד</b>הקישור נשלח לפני כל מפגש.</div></li>
+   <li><div><b>מחשב עם תוכנות Office</b>יש להגיע לכל שיעור עם מחשב מוכן לעבודה.</div></li>
+   <li><div><b>הקלטות עולות ביום ראשון</b>ההקלטה של כל שיעור מתפרסמת ביום ראשון שאחריו.</div></li>
+   <li><div><b>הנחיות לפרויקט הגמר</b>ניתנות בשיעור האחרון, 18.2.2027.</div></li>
+   <li><div><b>אין הארכות בהגשה</b>תאריך ההגשה סופי. היערכו והגישו בזמן.</div></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+.due{background:var(--green);color:#fff;border-radius:18px;padding:28px}
+.due .big{font:700 clamp(2.6rem,6vw,3.6rem)/1 Rubik,Arial,sans-serif;color:var(--lime);margin:10px 0 6px;white-space:nowrap}
+.due p{margin:0 0 8px;color:#d9ece6}
+.due .cd{display:inline-block;background:#ff6f59;color:#fff;font-weight:700;border-radius:10px;padding:2px 12px}
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:28px;display:flex;gap:18px;align-items:center}
+.soon h3{font-size:1.25rem;margin-bottom:6px}
+.soon p{margin:0;color:var(--mute)}
+@media(max-width:760px){.proj{grid-template-columns:1fr}}
+</style>
+<style>
+.tgroup{margin-bottom:32px}
+.tgroup h3{font-size:1.25rem;margin-bottom:12px}
+.from{font:600 .95rem Assistant,Arial,sans-serif;color:var(--mute)}
+.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.tool{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:84px;transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--link);transform:translateY(-2px)}
+.tool .ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:700 1.2rem Rubik,Arial,sans-serif;color:#fff}
+.tool .tx{flex:1;min-width:0}
+.tool b{display:block;font-size:1.05rem}
+.tool span.d{display:block;color:var(--mute);font-size:.92rem;line-height:1.35}
+.tool .go{margin-inline-start:auto;color:var(--link);flex:none}
+html.hc .tool .ic{background:#ffeb3b!important;color:#000}
+</style>
+<section class="band" id="v-tools" data-view hidden aria-labelledby="toolsH">
+ <div class="wrap">
+  <div class="page-h"><div><h2 id="toolsH" tabindex="-1">כלים</h2><p>הכלים שלמדנו עד עכשיו. הרשימה מתעדכנת אחרי כל שיעור, וכל כרטיס פותח את אתר הכלי בחלון חדש.</p></div></div>
+  <div id="toolGroups"></div>
+ </div>
+</section>
+
+<section class="band" id="v-project" data-view hidden aria-labelledby="projH">
+ <div class="wrap">
+  <div class="page-h"><div><h2 id="projH" tabindex="-1">פרויקט גמר</h2></div></div>
+  <div class="proj">
+   <div class="due">
+    <p>מועד אחרון להגשה</p>
+    <p class="big">25.2.2027</p>
+    <p>יום חמישי. באותו שבוע אין שיעור.</p>
+    <span class="cd" id="countdown"></span>
+   </div>
+   <div class="soon" id="projBody">
+    <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--link)"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <div><h3>ההנחיות יעלו כאן בהמשך</h3><p>הנחיות הפרויקט יינתנו בשיעור האחרון, 18.2.2027, ויפורסמו בעמוד הזה.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.stmt{max-width:820px}
+.stmt h2{font-size:clamp(1.75rem,3.4vw,2.25rem);margin-bottom:8px}
+.stmt h3{font-size:1.2rem;margin:28px 0 8px}
+.stmt p,.stmt li{max-width:68ch}
+.stmt ul{padding-inline-start:1.2em}
+.stmt .meta{color:var(--mute)}
+.contact{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;background:var(--card);border-radius:12px;padding:16px 18px;margin:0}
+.contact dt{font-weight:700}
+.contact dd{margin:0;overflow-wrap:anywhere}
+</style>
+<section class="band" id="v-accessibility" data-view hidden aria-labelledby="accH">
+ <div class="wrap stmt">
+  <a href="#" class="crumb">→ חזרה לאתר הקורס</a>
+  <h2 id="accH" tabindex="-1">הצהרת נגישות</h2>
+  <p class="meta">עודכנה לאחרונה: 11 בדצמבר 2026</p>
+  <p>אנו רואים חשיבות רבה במתן שירות שוויוני לכל הלומדים, ופועלים כדי שהאתר יהיה נוח ונגיש גם לאנשים עם מוגבלות. האתר נבנה בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ובהתאם להנחיות התקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 של ארגון W3C ברמה AA.</p>
+  <h3>התאמות שבוצעו באתר</h3>
+  <ul>
+   <li>מבנה כותרות היררכי ותגיות סמנטיות, המאפשרים ניווט נוח בתוכנות קורא מסך.</li>
+   <li>ניווט מלא באמצעות המקלדת (Tab, Shift+Tab, Enter), עם מסגרת מודגשת סביב הרכיב שבפוקוס.</li>
+   <li>קישור "דילוג לתוכן הראשי" בראש כל עמוד.</li>
+   <li>ניגודיות צבעים בין טקסט לרקע לפי דרישות התקן, ותמיכה במצב כהה של המכשיר.</li>
+   <li>התאמה מלאה למסכים בכל גודל: מחשב, טאבלט וטלפון, כולל הגדלת תצוגה עד 200% ללא אובדן תוכן.</li>
+   <li>תיאור טקסטואלי לכל רכיב גרפי בעל משמעות, והסתרת רכיבים קישוטיים מקוראי מסך.</li>
+   <li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
+  </ul>
+  <h3>תפריט הנגישות</h3>
+  <p>בלחיצה על כפתור "נגישות" בראש העמוד נפתח תפריט המאפשר: הגדלה והקטנה של הטקסט, מצב ניגודיות גבוהה, הדגשת קישורים, גופן קריא, הגדלת ריווח השורות, עצירת אנימציות והגדלת סמן העכבר. ההגדרות נשמרות בדפדפן שלכם לביקור הבא. מקש Esc סוגר את התפריט.</p>
+  <h3>חומרים חיצוניים והסתייגויות</h3>
+  <p>חלק מחומרי הקורס מתפרסמים בשירותים חיצוניים, כגון הקלטות זום, מצגות וקבצים בשירותי ענן. ייתכן שחלק מהם אינם נגישים במלואם. אם נתקלתם בחומר שאינו נגיש לכם, פנו אלינו ונספק אותו בפורמט חלופי נגיש (לדוגמה: קובץ טקסט, תמלול הקלטה או מסמך מותאם לקורא מסך) בהקדם האפשרי.</p>
+  <p>אנו ממשיכים לבדוק ולשפר את נגישות האתר באופן שוטף. אם מצאתם רכיב שאינו נגיש, נשמח לשמוע.</p>
+  <h3>פרטי רכזת הנגישות</h3>
+  <dl class="contact">
+   <dt>שם</dt><dd>קארינה דרור</dd>
+   <dt>דוא"ל</dt><dd><a href="mailto:teacher.karinad@gmail.com">teacher.karinad@gmail.com</a></dd>
+   <dt>מענה</dt><dd>תוך 5 ימי עבודה</dd>
+  </dl>
+  <p>בפנייה, ציינו בבקשה את תיאור הבעיה, העמוד או החומר שבו נתקלתם בה, וסוג הדפדפן או הטכנולוגיה המסייעת שבה השתמשתם.</p>
+ </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--green);color:#d9ece6}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px max(5vw,16px)}
+footer a{color:#fff;font-weight:600}
+html.ul a{text-decoration:underline!important;text-underline-offset:3px;font-weight:700}
+html.rf body,html.rf h1,html.rf h2,html.rf h3,html.rf button,html.rf .tile .n,html.rf .dot{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.01em}
+html.sp body{line-height:2}
+html.sp p,html.sp li{word-spacing:.12em}
+html.bc,html.bc *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 2l26 14-12 3-5 13z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 4 2,auto!important}
+html.nm *,html.nm *::before{animation:none!important;transition:none!important}
+html.hc{--bg:#000;--ink:#fff;--mute:#fff;--line:#fff;--card:#000;--link:#ffeb3b;--green:#000;--lime:#ffeb3b;--num:#ffeb3b;color-scheme:dark}
+html.hc .hero,html.hc .top,html.hc footer,html.hc .due,html.hc .facts div,html.hc .tile.done{background:#000!important;color:#fff!important}
+html.hc .top{border-bottom:2px solid #fff}
+html.hc .lbl,html.hc .legend,html.hc .due p,html.hc .facts dt,html.hc .tile .k{color:#fff!important}
+html.hc .mat,html.hc .rules li,html.hc .contact,html.hc .due,html.hc .tile,html.hc .soon{border:2px solid #fff}
+html.hc .dot{border-color:#fff!important}
+html.hc .done .dot,html.hc .now .dot,html.hc .tag.now,html.hc .tag.ok,html.hc .here,html.hc .cd,html.hc .rules li::before,html.hc .top nav a[aria-current=page]{background:#ffeb3b!important;color:#000!important}
+html.hc a{color:#ffeb3b}
+</style>
+<footer>
+ <div class="wrap">
+  <span>אוריינות דיגיטלית · מחזור דצמבר 2026 · מרצה: קארינה דרור</span>
+  <span>האתר עודכן לאחרונה: <b class="updd"></b></span>
+  <a href="#accessibility">הצהרת נגישות</a>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== Site settings ===== */
+const UPDATED='2026-12-11';   /* last-updated date: change on every update */
+const LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiAgem9vbUFuZFBhbj0ibWFnbmlmeSIgdmlld0JveD0iMTIgMzQgMjU0IDY2IiAgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCIgdmVyc2lvbj0iMS4wIj48ZGVmcz48Zy8+PGNsaXBQYXRoIGlkPSI1ZGI4NGU5YmNlIj48cGF0aCBkPSJNIDIzOS4zNzUgNDQuMDMxMjUgTCAyNjMgNDQuMDMxMjUgTCAyNjMgOTEuNzQ2MDk0IEwgMjM5LjM3NSA5MS43NDYwOTQgWiBNIDIzOS4zNzUgNDQuMDMxMjUgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjNWRiODRlOWJjZSkiPjxwYXRoIGZpbGw9IiMxNzQ3NTkiIGQ9Ik0gMjM5LjM3NSA0My43ODkwNjIgQyAyNTIuNDE0MDYyIDQ0LjAxNTYyNSAyNjIuOTA2MjUgNTQuNjU2MjUgMjYyLjkwNjI1IDY3Ljc2MTcxOSBDIDI2Mi45MDYyNSA4MC44NTU0NjkgMjUyLjQxNDA2MiA5MS40OTYwOTQgMjM5LjM3NSA5MS43MjI2NTYgWiBNIDIzOS4zNzUgNDMuNzg5MDYyICIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48L2c+PGcgZmlsbD0iIzE3NDc1OSIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOS4yMDM0MjYsIDg5Ljc1ODMyNykiPjxnPjxwYXRoIGQ9Ik0gMjEuNSAtMTcuNSBMIDE1LjUxNTYyNSAtMTEuMjY1NjI1IEwgMTUuNTE1NjI1IDAgTCA1LjI4MTI1IDAgTCA1LjI4MTI1IC00NC41MzEyNSBMIDE1LjUxNTYyNSAtNDQuNTMxMjUgTCAxNS41MTU2MjUgLTIzLjcxODc1IEwgMzUuMjM0Mzc1IC00NC41MzEyNSBMIDQ2LjY4NzUgLTQ0LjUzMTI1IEwgMjguMjUgLTI0LjY4NzUgTCA0Ny43NjU2MjUgMCBMIDM1Ljc1IDAgWiBNIDIxLjUgLTE3LjUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzE3NDc1OSIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NS41MTUyMzMsIDg5Ljc1ODMyNykiPjxnPjxwYXRoIGQ9Ik0gMTguMzkwNjI1IC0zNC43MzQzNzUgQyAyMy42Nzk2ODggLTM0LjczNDM3NSAyNy43NSAtMzMuNDY4NzUgMzAuNTkzNzUgLTMwLjkzNzUgQyAzMy40Mzc1IC0yOC40MTQwNjIgMzQuODU5Mzc1IC0yNC42MTMyODEgMzQuODU5Mzc1IC0xOS41MzEyNSBMIDM0Ljg1OTM3NSAwIEwgMjUuNTc4MTI1IDAgTCAyNS41NzgxMjUgLTQuMjY1NjI1IEMgMjMuNzAzMTI1IC0xLjA3ODEyNSAyMC4yMjI2NTYgMC41MTU2MjUgMTUuMTQwNjI1IDAuNTE1NjI1IEMgMTIuNTAzOTA2IDAuNTE1NjI1IDEwLjIyMjY1NiAwLjA3MDMxMjUgOC4yOTY4NzUgLTAuODEyNSBDIDYuMzY3MTg4IC0xLjcwNzAzMSA0Ljg5NDUzMSAtMi45NDE0MDYgMy44NzUgLTQuNTE1NjI1IEMgMi44NjMyODEgLTYuMDg1OTM4IDIuMzU5Mzc1IC03Ljg2NzE4OCAyLjM1OTM3NSAtOS44NTkzNzUgQyAyLjM1OTM3NSAtMTMuMDM1MTU2IDMuNTU0Njg4IC0xNS41MzUxNTYgNS45NTMxMjUgLTE3LjM1OTM3NSBDIDguMzQ3NjU2IC0xOS4xNzk2ODggMTIuMDQ2ODc1IC0yMC4wOTM3NSAxNy4wNDY4NzUgLTIwLjA5Mzc1IEwgMjQuOTM3NSAtMjAuMDkzNzUgQyAyNC45Mzc1IC0yMi4yNTc4MTIgMjQuMjczNDM4IC0yMy45MjU3ODEgMjIuOTUzMTI1IC0yNS4wOTM3NSBDIDIxLjY0MDYyNSAtMjYuMjU3ODEyIDE5LjY3MTg3NSAtMjYuODQzNzUgMTcuMDQ2ODc1IC0yNi44NDM3NSBDIDE1LjIyMjY1NiAtMjYuODQzNzUgMTMuNDI5Njg4IC0yNi41NTQ2ODggMTEuNjcxODc1IC0yNS45ODQzNzUgQyA5LjkxMDE1NiAtMjUuNDEwMTU2IDguNDE0MDYyIC0yNC42MzI4MTIgNy4xODc1IC0yMy42NTYyNSBMIDMuNjI1IC0zMC41OTM3NSBDIDUuNDg4MjgxIC0zMS45MDYyNSA3LjcyMjY1NiAtMzIuOTIxODc1IDEwLjMyODEyNSAtMzMuNjQwNjI1IEMgMTIuOTQxNDA2IC0zNC4zNjcxODggMTUuNjI4OTA2IC0zNC43MzQzNzUgMTguMzkwNjI1IC0zNC43MzQzNzUgWiBNIDE3LjYyNSAtNi4xNzE4NzUgQyAxOS4zMjAzMTIgLTYuMTcxODc1IDIwLjgyODEyNSAtNi41NjI1IDIyLjE0MDYyNSAtNy4zNDM3NSBDIDIzLjQ1MzEyNSAtOC4xMzI4MTIgMjQuMzgyODEyIC05LjI4OTA2MiAyNC45Mzc1IC0xMC44MTI1IEwgMjQuOTM3NSAtMTQuMzEyNSBMIDE4LjEyNSAtMTQuMzEyNSBDIDE0LjA1MDc4MSAtMTQuMzEyNSAxMi4wMTU2MjUgLTEyLjk3NjU2MiAxMi4wMTU2MjUgLTEwLjMxMjUgQyAxMi4wMTU2MjUgLTkuMDMxMjUgMTIuNTE1NjI1IC04LjAxOTUzMSAxMy41MTU2MjUgLTcuMjgxMjUgQyAxNC41MTU2MjUgLTYuNTM5MDYyIDE1Ljg4MjgxMiAtNi4xNzE4NzUgMTcuNjI1IC02LjE3MTg3NSBaIE0gMTcuNjI1IC02LjE3MTg3NSAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMTc0NzU5IiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNC43NjU3OCwgODkuNzU4MzI3KSI+PGc+PHBhdGggZD0iTSAxNC4wNjI1IC0yOS43MDMxMjUgQyAxNS4yNSAtMzEuMzU5Mzc1IDE2Ljg0NzY1NiAtMzIuNjA5Mzc1IDE4Ljg1OTM3NSAtMzMuNDUzMTI1IEMgMjAuODY3MTg4IC0zNC4zMDQ2ODggMjMuMTkxNDA2IC0zNC43MzQzNzUgMjUuODI4MTI1IC0zNC43MzQzNzUgTCAyNS44MjgxMjUgLTI1LjU3ODEyNSBDIDI0LjcyMjY1NiAtMjUuNjYwMTU2IDIzLjk3NjU2MiAtMjUuNzAzMTI1IDIzLjU5Mzc1IC0yNS43MDMxMjUgQyAyMC43NTc4MTIgLTI1LjcwMzEyNSAxOC41MzUxNTYgLTI0LjkwNjI1IDE2LjkyMTg3NSAtMjMuMzEyNSBDIDE1LjMwNDY4OCAtMjEuNzE4NzUgMTQuNSAtMTkuMzMyMDMxIDE0LjUgLTE2LjE1NjI1IEwgMTQuNSAwIEwgNC41NzgxMjUgMCBMIDQuNTc4MTI1IC0zNC4yMTg3NSBMIDE0LjA2MjUgLTM0LjIxODc1IFogTSAxNC4wNjI1IC0yOS43MDMxMjUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzE3NDc1OSIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzEuOTI5NDM4LCA4OS43NTgzMjcpIj48Zz48cGF0aCBkPSJNIDQuNTc4MTI1IC0zNC4yMTg3NSBMIDE0LjUgLTM0LjIxODc1IEwgMTQuNSAwIEwgNC41NzgxMjUgMCBaIE0gOS41NDY4NzUgLTM5IEMgNy43MjI2NTYgLTM5IDYuMjM4MjgxIC0zOS41MjM0MzggNS4wOTM3NSAtNDAuNTc4MTI1IEMgMy45NDUzMTIgLTQxLjY0MDYyNSAzLjM3NSAtNDIuOTU3MDMxIDMuMzc1IC00NC41MzEyNSBDIDMuMzc1IC00Ni4wOTM3NSAzLjk0NTMxMiAtNDcuNDA2MjUgNS4wOTM3NSAtNDguNDY4NzUgQyA2LjIzODI4MSAtNDkuNTMxMjUgNy43MjI2NTYgLTUwLjA2MjUgOS41NDY4NzUgLTUwLjA2MjUgQyAxMS4zNjcxODggLTUwLjA2MjUgMTIuODUxNTYyIC00OS41NTA3ODEgMTQgLTQ4LjUzMTI1IEMgMTUuMTQ0NTMxIC00Ny41MDc4MTIgMTUuNzE4NzUgLTQ2LjIzODI4MSAxNS43MTg3NSAtNDQuNzE4NzUgQyAxNS43MTg3NSAtNDMuMDYyNSAxNS4xNDQ1MzEgLTQxLjY5MTQwNiAxNCAtNDAuNjA5Mzc1IEMgMTIuODUxNTYyIC0zOS41MzUxNTYgMTEuMzY3MTg4IC0zOSA5LjU0Njg3NSAtMzkgWiBNIDkuNTQ2ODc1IC0zOSAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMTc0NzU5IiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MS4wNzc1OTksIDg5Ljc1ODMyNykiPjxnPjxwYXRoIGQ9Ik0gMjUuMzc1IC0zNC43MzQzNzUgQyAyOS42MTMyODEgLTM0LjczNDM3NSAzMy4wMzUxNTYgLTMzLjQ1NzAzMSAzNS42NDA2MjUgLTMwLjkwNjI1IEMgMzguMjUzOTA2IC0yOC4zNjMyODEgMzkuNTYyNSAtMjQuNTkzNzUgMzkuNTYyNSAtMTkuNTkzNzUgTCAzOS41NjI1IDAgTCAyOS42NDA2MjUgMCBMIDI5LjY0MDYyNSAtMTguMDYyNSBDIDI5LjY0MDYyNSAtMjAuNzgxMjUgMjkuMDQ2ODc1IC0yMi44MDQ2ODggMjcuODU5Mzc1IC0yNC4xNDA2MjUgQyAyNi42NzE4NzUgLTI1LjQ3MjY1NiAyNC45NTMxMjUgLTI2LjE0MDYyNSAyMi43MDMxMjUgLTI2LjE0MDYyNSBDIDIwLjIwMzEyNSAtMjYuMTQwNjI1IDE4LjIwNzAzMSAtMjUuMzYzMjgxIDE2LjcxODc1IC0yMy44MTI1IEMgMTUuMjM4MjgxIC0yMi4yNjk1MzEgMTQuNSAtMTkuOTcyNjU2IDE0LjUgLTE2LjkyMTg3NSBMIDE0LjUgMCBMIDQuNTc4MTI1IDAgTCA0LjU3ODEyNSAtMzQuMjE4NzUgTCAxNC4wNjI1IC0zNC4yMTg3NSBMIDE0LjA2MjUgLTMwLjIxODc1IEMgMTUuMzc1IC0zMS42NTYyNSAxNy4wMDM5MDYgLTMyLjc2NTYyNSAxOC45NTMxMjUgLTMzLjU0Njg3NSBDIDIwLjg5ODQzOCAtMzQuMzM1OTM4IDIzLjAzOTA2MiAtMzQuNzM0Mzc1IDI1LjM3NSAtMzQuNzM0Mzc1IFogTSAyNS4zNzUgLTM0LjczNDM3NSAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMTc0NzU5IiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5NS4wMzU2NiwgODkuNzU4MzI3KSI+PGc+PHBhdGggZD0iTSAxOC4zOTA2MjUgLTM0LjczNDM3NSBDIDIzLjY3OTY4OCAtMzQuNzM0Mzc1IDI3Ljc1IC0zMy40Njg3NSAzMC41OTM3NSAtMzAuOTM3NSBDIDMzLjQzNzUgLTI4LjQxNDA2MiAzNC44NTkzNzUgLTI0LjYxMzI4MSAzNC44NTkzNzUgLTE5LjUzMTI1IEwgMzQuODU5Mzc1IDAgTCAyNS41NzgxMjUgMCBMIDI1LjU3ODEyNSAtNC4yNjU2MjUgQyAyMy43MDMxMjUgLTEuMDc4MTI1IDIwLjIyMjY1NiAwLjUxNTYyNSAxNS4xNDA2MjUgMC41MTU2MjUgQyAxMi41MDM5MDYgMC41MTU2MjUgMTAuMjIyNjU2IDAuMDcwMzEyNSA4LjI5Njg3NSAtMC44MTI1IEMgNi4zNjcxODggLTEuNzA3MDMxIDQuODk0NTMxIC0yLjk0MTQwNiAzLjg3NSAtNC41MTU2MjUgQyAyLjg2MzI4MSAtNi4wODU5MzggMi4zNTkzNzUgLTcuODY3MTg4IDIuMzU5Mzc1IC05Ljg1OTM3NSBDIDIuMzU5Mzc1IC0xMy4wMzUxNTYgMy41NTQ2ODggLTE1LjUzNTE1NiA1Ljk1MzEyNSAtMTcuMzU5Mzc1IEMgOC4zNDc2NTYgLTE5LjE3OTY4OCAxMi4wNDY4NzUgLTIwLjA5Mzc1IDE3LjA0Njg3NSAtMjAuMDkzNzUgTCAyNC45Mzc1IC0yMC4wOTM3NSBDIDI0LjkzNzUgLTIyLjI1NzgxMiAyNC4yNzM0MzggLTIzLjkyNTc4MSAyMi45NTMxMjUgLTI1LjA5Mzc1IEMgMjEuNjQwNjI1IC0yNi4yNTc4MTIgMTkuNjcxODc1IC0yNi44NDM3NSAxNy4wNDY4NzUgLTI2Ljg0Mzc1IEMgMTUuMjIyNjU2IC0yNi44NDM3NSAxMy40Mjk2ODggLTI2LjU1NDY4OCAxMS42NzE4NzUgLTI1Ljk4NDM3NSBDIDkuOTEwMTU2IC0yNS40MTAxNTYgOC40MTQwNjIgLTI0LjYzMjgxMiA3LjE4NzUgLTIzLjY1NjI1IEwgMy42MjUgLTMwLjU5Mzc1IEMgNS40ODgyODEgLTMxLjkwNjI1IDcuNzIyNjU2IC0zMi45MjE4NzUgMTAuMzI4MTI1IC0zMy42NDA2MjUgQyAxMi45NDE0MDYgLTM0LjM2NzE4OCAxNS42Mjg5MDYgLTM0LjczNDM3NSAxOC4zOTA2MjUgLTM0LjczNDM3NSBaIE0gMTcuNjI1IC02LjE3MTg3NSBDIDE5LjMyMDMxMiAtNi4xNzE4NzUgMjAuODI4MTI1IC02LjU2MjUgMjIuMTQwNjI1IC03LjM0Mzc1IEMgMjMuNDUzMTI1IC04LjEzMjgxMiAyNC4zODI4MTIgLTkuMjg5MDYyIDI0LjkzNzUgLTEwLjgxMjUgTCAyNC45Mzc1IC0xNC4zMTI1IEwgMTguMTI1IC0xNC4zMTI1IEMgMTQuMDUwNzgxIC0xNC4zMTI1IDEyLjAxNTYyNSAtMTIuOTc2NTYyIDEyLjAxNTYyNSAtMTAuMzEyNSBDIDEyLjAxNTYyNSAtOS4wMzEyNSAxMi41MTU2MjUgLTguMDE5NTMxIDEzLjUxNTYyNSAtNy4yODEyNSBDIDE0LjUxNTYyNSAtNi41MzkwNjIgMTUuODgyODEyIC02LjE3MTg3NSAxNy42MjUgLTYuMTcxODc1IFogTSAxNy42MjUgLTYuMTcxODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI2LjIyNzgwOSwgODEuOTU1NzIxKSI+PGc+PHBhdGggZD0iTSA3LjU5Mzc1IC00OS40MDYyNSBMIDExLjk4NDM3NSAtNDkuNDA2MjUgTCAxMS45ODQzNzUgMTIuOTIxODc1IEwgNy41OTM3NSAxMi45MjE4NzUgWiBNIDcuNTkzNzUgLTQ5LjQwNjI1ICIvPjwvZz48L2c+PC9nPjwvc3ZnPg==';                /* logo image (data:image/png;base64,... ) */
+/* ===== Lessons. After a lesson add materials: {type:'recording'|'slides'|'file'|'link'|'task', label:'...', url:'...'} and optional summary ===== */
+const LESSONS=[
+ {n:1,date:'2026-12-10',
+  summary:'מבוא קצר לבינה מלאכותית: איך הכל התחיל, מי החברות שמאחורי הצ\'אטבוטים, והדגמה מעשית ב-ChatGPT.',
+  timeline:[
+   {y:'1950',t:'המתמטיקאי הבריטי אלן טיורינג מפרסם את המאמר "מכונות מחשוב ובינה" ושואל "האם מכונות יכולות לחשוב?". הוא מציע את "משחק החיקוי", הידוע כיום כמבחן טיורינג.'},
+   {y:'1956',t:'בכנס דרטמות\' בארה"ב מתקבע המונח "בינה מלאכותית" (Artificial Intelligence), שטבע ג\'ון מקארתי. הכנס נחשב לרגע הלידה של התחום.'},
+   {y:'1966',t:'ג\'וזף וייצנבאום מ-MIT מציג את ELIZA, אחת התוכנות הראשונות שמנהלות שיחה בשפה טבעית. היא דימתה פסיכותרפיסט, ומשתמשים רבים חשו שהיא "מבינה" אותם.'},
+   {y:'1974–1980',t:'"החורף" הראשון של הבינה המלאכותית: ההבטחות הגדולות לא התממשו, ומימון המחקר צומצם מאוד בבריטניה ובארה"ב. בין הגורמים: דוח לייטהיל (1973).'},
+   {y:'1987–1993',t:'"החורף" השני: שוק המחשבים הייעודיים ומערכות המומחה קורס, והעניין בתחום שוב דועך.'},
+   {y:'2017',t:'חוקרי Google מפרסמים את המאמר ⁦"Attention Is All You Need"⁩ ומציגים את ארכיטקטורת ה-Transformer, הבסיס של הצ\'אטבוטים של היום.'},
+   {y:'2022',t:'בנובמבר 2022 OpenAI משיקה את ChatGPT לציבור הרחב.'}
+  ],
+
+  links:[
+   {name:'ChatGPT',url:'https://chatgpt.com/'},{name:'Gemini',url:'https://gemini.google.com/'},{name:'Copilot',url:'https://copilot.com/'},
+   {name:'Claude',url:'https://claude.ai/'},{name:'Perplexity',url:'https://www.perplexity.ai/'},{name:'Grok',url:'https://grok.com/'}
+  ],
+  steps:[
+   {t:'יצירת תיקייה (פרויקט)',d:'פתחנו תיקייה בשם "אוריינות דיגיטלית 10/12/2026" כדי לרכז במקום אחד את כל השיחות והקבצים של הקורס.',img:'img/l1-project.webp',alt:'צילום מסך של תיקייה בשם אוריינות דיגיטלית 10/12/2026 ובה שתי שיחות'},
+   {t:'יצירת פלאגין',d:'בנינו פלאגין בשם "מכתבים רשמיים בעברית", שמלמד את הבינה המלאכותית איך לנסח ולעצב מכתב רשמי בעברית.',
+    note:{t:'מה זה פלאגין?',d:'פלאגין הוא חבילה של מיומנויות (Skills). מיומנות היא סט הוראות קבוע שמלמד את הבינה המלאכותית לבצע משימה מסוימת בדיוק בדרך שהגדרנו. במקום להסביר מחדש בכל שיחה איך לכתוב מכתב רשמי, מתקינים את הפלאגין פעם אחת, והבינה המלאכותית משתמשת במיומנות מעצמה בכל פעם שהיא רלוונטית.',list:['ניסוח מכתבים רשמיים בעברית: לרשויות, לעיריות, למעסיקים ולנותני שירות.','תקני עיצוב למסמך רשמי בעברית: כתיבה מימין לשמאל, הגהה, גופן ומבנה המכתב.'],lt:'בפלאגין שבנינו יש שתי מיומנויות:'},img:'img/l1-plugin.webp',alt:'צילום מסך של הגדרות הפלאגין מכתבים רשמיים בעברית ושתי המיומנויות שבו'},
+   {t:'ניסוח מכתב תלונה לעירייה',d:'ביקשנו מהצ\'אטבוט לנסח מכתב רשמי לעירייה בעקבות מפגע ניקיון. המכתב המלא מופיע למטה.'},
+   {t:'יצירת תמונה',d:'ביקשנו מהצ\'אטבוט ליצור תמונה שמתאימה למכתב.',img:'img/l1-image.webp',alt:'תמונה שנוצרה בבינה מלאכותית: ספסל בפארק ושלט בקשה להצבת ספסלים נוספים במרחב הציבורי'}
+  ],
+  letter:`לכבוד\nעיריית הוד השרון\nאגף שפ״ע (שיפור פני העיר)\n\nהנדון: תלונה ובקשה לטיפול במפגעי ניקיון ברחוב אבן יהודה\n\nשלום רב,\n\nברצוני להביא לידיעתכם את מצב הניקיון הירוד ברחוב אבן יהודה בהוד השרון.\n\nבמקום קיימת הצטברות של פסולת ולכלוך, הפוגעים בחזות הרחוב ובאיכות החיים של התושבים והעוברים בו. המצב יוצר תחושה של הזנחה ואינו תואם את הציפייה מסביבה ציבורית נקייה ונעימה.\n\nאבקש את התערבותכם ואת טיפול הגורמים האחראים בנושא, ובכלל זה:\n1. ביצוע ניקיון יסודי של הרחוב וסביבתו.\n2. הגברת תדירות הניקיון השוטף.\n3. בדיקת הסיבות להצטברות הלכלוך וגיבוש פתרון שימנע את הישנות המפגע.\n\nניקיון המרחב הציבורי הוא מרכיב בסיסי באיכות החיים של התושבים. אודה לטיפולכם בהקדם ולעדכוני בדבר הפעולות שיינקטו לשיפור המצב.\n\nבברכה,\nרונית כהן`,
+  materials:[
+   {type:'link',label:'שיחה לדוגמה ב-ChatGPT (1)',url:'https://chatgpt.com/share/6b1b39b1-90d8-83eb-8ff2-a7969631f993'},
+   {type:'link',label:'שיחה לדוגמה ב-ChatGPT (2)',url:'https://chatgpt.com/share/6b1b39bd-2ff0-83eb-b31a-0d54e6918705'}
+  ]},
+ {n:2,date:'2026-12-17',summary:'',materials:[]},
+ {n:3,date:'2026-12-24',summary:'',materials:[]},
+ {gap:true,date:'2026-12-31',title:'ראש השנה האזרחית, אין לימודים'},
+ {n:4,date:'2027-01-07',summary:'',materials:[]},
+ {n:5,date:'2027-01-14',summary:'',materials:[]},
+ {n:6,date:'2027-01-21',summary:'',materials:[]},
+ {n:7,date:'2027-01-28',summary:'',materials:[]},
+ {n:8,date:'2027-02-04',summary:'',materials:[]},
+ {n:9,date:'2027-02-11',summary:'',materials:[]},
+ {n:10,date:'2027-02-18',summary:'',materials:[]},
+ {end:true,date:'2027-02-25',title:'הגשת פרויקט גמר'}
+];
+const PROJECT=[];
+ /* project guidelines, same format as materials */
+const TYPES={recording:'הקלטת השיעור',slides:'מצגת',file:'קובץ',link:'קישור',task:'תרגיל'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const fmt=d=>d.getDate()+'.'+(d.getMonth()+1);
+const fmtL=d=>d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();
+/* ===== Tools: {g:group, name, desc, url, c:colour} ===== */
+const TOOLS=[
+ {g:'צ\'אטבוטים',l:1,name:'ChatGPT',desc:'הצ\'אטבוט של OpenAI',url:'https://chatgpt.com',c:'#10a37f'},
+ {g:'צ\'אטבוטים',l:1,name:'Gemini',desc:'הצ\'אטבוט של Google',url:'https://gemini.google.com',c:'#4475e0'},
+ {g:'צ\'אטבוטים',l:1,name:'Copilot',desc:'הצ\'אטבוט של Microsoft',url:'https://copilot.com',c:'#0f6cbd'},
+ {g:'צ\'אטבוטים',l:1,name:'Claude',desc:'הצ\'אטבוט של Anthropic',url:'https://claude.ai',c:'#c96442'},
+ {g:'צ\'אטבוטים',l:1,name:'Perplexity',desc:'מנוע חיפוש מבוסס AI עם מקורות',url:'https://www.perplexity.ai',c:'#1f6f7a'},
+ {g:'צ\'אטבוטים',l:1,name:'Grok',desc:'הצ\'אטבוט של xAI',url:'https://grok.com',c:'#222222'}
+];
+{const groups=[...new Set(TOOLS.map(t=>t.g))];
+document.getElementById('toolGroups').innerHTML=groups.map(g=>`<div class="tgroup"><h3>${esc(g)} <small class="from">· שיעור ${TOOLS.find(t=>t.g===g).l}</small></h3><ul class="tools">${TOOLS.filter(t=>t.g===g).map(t=>`<li><a class="tool" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true" style="background:${esc(t.c)}">${esc(t.name[0])}</span><span class="tx"><b>${esc(t.name)}</b><span class="d">${esc(t.desc)}</span></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> (נפתח בחלון חדש)</span></a></li>`).join('')}</ul></div>`).join('')}
+const real=LESSONS.filter(l=>l.n);
+const cur=real.find(l=>parse(l.date)>=today);
+const state=l=>{const d=parse(l.date);return +d===+today?'today':d<today?'past':l===cur?'next':'future'};
+const cls=l=>{if(!l)return'';if(l.gap)return'gap';if(l.end)return'end';const s=state(l);return s==='past'?'done':(s==='today'||s==='next')?'now':''};
+const root=document.documentElement;
+
+document.querySelectorAll('.updd').forEach(e=>e.textContent=fmtL(parse(UPDATED)));
+if(LOGO){const b=document.getElementById('brand');b.innerHTML='';const i=document.createElement('img');i.src=LOGO;i.alt='לוגו KarinaD';b.append(i);const s=document.createElement('span');s.textContent='אוריינות דיגיטלית';b.append(s)}
+
+/* map */
+const routeEl=document.getElementById('route');
+routeEl.innerHTML=LESSONS.map((l,i)=>{
+ const d=parse(l.date);
+ if(l.gap)return `<li class="st gap" data-i="${i}"><div class="stop"><span class="dot" aria-hidden="true"></span><span class="d">${fmt(d)}</span><span class="lbl">אין שיעור</span></div></li>`;
+ if(l.end)return `<li class="st end" data-i="${i}"><a href="#project"><span class="dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5" fill="currentColor"/></svg></span><span class="d">${fmt(d)}</span><span class="lbl">הגשת פרויקט</span></a></li>`;
+ const s=state(l);
+ const tag=s==='today'?' <span class="here">היום</span>':s==='next'?' <span class="here">הבא</span>':'';
+ return `<li class="st ${cls(l)}" data-i="${i}"><a href="#lesson-${l.n}" aria-label="שיעור ${l.n}, ${fmtL(d)}${s==='today'?', היום':s==='next'?', השיעור הבא':s==='past'?', התקיים':''}"><span class="dot" aria-hidden="true">${l.n}</span><span class="d" aria-hidden="true">${fmt(d)}${tag}</span></a></li>`;
+}).join('');
+const mapEl=document.getElementById('map'),mapSvg=document.getElementById('mapSvg');
+const drawMap=()=>{
+ const W=mapEl.clientWidth;if(!W)return;const cols=W>=900?6:W>=600?4:W>=360?3:2;const cw=W/cols;const rh=118;
+ const n=LESSONS.length,rows=Math.ceil(n/cols);
+ mapEl.style.height=(rows*rh)+'px';
+ const pts=LESSONS.map((l,i)=>{const r=Math.floor(i/cols),c=i%cols;const col=r%2?c:cols-1-c;return{x:col*cw+cw/2,y:r*rh+28}});
+ routeEl.querySelectorAll('.st').forEach(li=>{const p=pts[+li.dataset.i];li.style.left=p.x+'px';li.style.top=(p.y-28)+'px';li.style.width=(cw-8)+'px'});
+ let segs='';
+ for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1];let d;
+  if(a.y===b.y)d=`M${a.x} ${a.y}L${b.x} ${b.y}`;
+  else{const out=a.x<W/2?-1:1;const k=Math.min(cw*.48,70)*out;d=`M${a.x} ${a.y}C${a.x+k} ${a.y},${b.x+k} ${b.y},${b.x} ${b.y}`}
+  const nx=cls(LESSONS[i+1]);const lit=nx==='done'||nx==='now'||(nx==='gap'&&cls(LESSONS[i+2])==='done');
+  segs+=`<path d="${d}" fill="none" stroke="${lit?'#e6f5c8':'#2b6b5f'}" stroke-width="6" stroke-linecap="round"${LESSONS[i+1].gap||LESSONS[i].gap?' stroke-dasharray="2 12"':''}/>`;
+ }
+ mapSvg.innerHTML=segs;
+};
+const mapRO=new ResizeObserver(drawMap);mapRO.observe(mapEl);
+
+/* lesson tiles */
+document.getElementById('tiles').innerHTML=LESSONS.map(l=>{
+ const d=parse(l.date);
+ if(l.gap)return `<li><div class="tile off"><span class="k">${fmtL(d)}</span><span>${esc(l.title)}</span></div></li>`;
+ if(l.end)return `<li><a class="tile" href="#project"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--num)"><path d="M5 21V4h11l-2 4 2 4H5" fill="currentColor"/></svg><div><div class="dt">${fmtL(d)}</div><div class="k">${esc(l.title)}</div></div></a></li>`;
+ const s=state(l);const has=l.materials.length;
+ const tag=has?`<span class="tag ok">${has} חומרים</span>`:s==='today'?'<span class="tag now">היום</span>':s==='next'?'<span class="tag now">הבא</span>':s==='past'?'<span class="tag">בהעלאה</span>':'';
+ return `<li><a class="tile ${cls(l)}" href="#lesson-${l.n}"><span class="k">שיעור</span><span class="n">${l.n}</span><div class="row"><span class="dt">${fmtL(d)}</span>${tag}</div></a></li>`;
+}).join('');
+
+/* rich lesson content */
+const rich=l=>{let h='';
+ if(l.timeline)h+=`<section class="blk"><h3>איך הכל התחיל</h3><ol class="tl">${l.timeline.map(e=>`<li${e.y.includes('–')?' class="w"':''}><span class="y" dir="ltr">${esc(e.y)}</span><span>${esc(e.t)}</span></li>`).join('')}</ol></section>`;
+ if(l.links)h+=`<section class="blk"><h3>הצ'אטבוטים שהכרנו</h3><ul class="bots">${l.links.map(b=>`<li><a href="${esc(b.url)}" target="_blank" rel="noopener"><b>${esc(b.name)}</b><span dir="ltr">${esc(b.url.replace(/^https?:\/\//,'').replace(/\/$/,''))}</span><span class="sr"> (נפתח בחלון חדש)</span></a></li>`).join('')}</ul></section>`;
+ if(l.steps)h+=`<section class="blk"><h3>מה עשינו בשיעור: הדגמה ב-ChatGPT</h3><ol class="steps">${l.steps.map(st=>`<li><div><b>${esc(st.t)}</b><p>${esc(st.d)}</p>${st.note?`<div class="note"><b>${esc(st.note.t)}</b><p>${esc(st.note.d)}</p>${st.note.list?`<p>${esc(st.note.lt||'')}</p><ul>${st.note.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`:''}</div>${st.img?`<figure><img src="${esc(st.img)}" alt="${esc(st.alt||'')}" loading="lazy"></figure>`:''}</li>`).join('')}</ol></section>`;
+ if(l.letter)h+=`<section class="blk"><details class="letter"><summary>המכתב שנוסח בשיעור</summary><div class="paper">${esc(l.letter)}</div><button type="button" class="copy" data-copy="letter">העתקת המכתב</button></details></section>`;
+ return h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy=letter]');if(!b)return;const t=b.previousElementSibling.textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='הועתק ✓';setTimeout(()=>b.textContent='העתקת המכתב',2000)}).catch(()=>{b.textContent='לא הצלחתי להעתיק'})});
+
+/* single lesson */
+const lessonBox=document.getElementById('lessonBox');
+const renderLesson=n=>{
+ const l=real.find(x=>x.n===n);if(!l)return false;
+ const d=parse(l.date),s=state(l),i=real.indexOf(l),prev=real[i-1],next=real[i+1];
+ let body;
+ if(l.materials.length){
+  body=(l.summary?`<p class="sum">${esc(l.summary)}</p>`:'')+'<ul>'+l.materials.map(m=>`<li><a href="${esc(m.url)}" target="_blank" rel="noopener"><svg width="24" height="24" aria-hidden="true"><use href="#i-${m.type in TYPES?m.type:'link'}"/></svg><span>${esc(m.label||TYPES[m.type]||'קישור')}</span><span class="sr"> (נפתח בחלון חדש)</span></a></li>`).join('')+'</ul>'+(l.materials.some(m=>m.type==='recording')?'':'<p style="margin-top:12px">ההקלטה תעלה ביום ראשון שאחרי השיעור.</p>');
+ }else{
+  const msg=s==='today'?'החומרים יעלו כאן בסוף השיעור של היום, וההקלטה ביום ראשון.':s==='past'?'החומרים יעלו כאן בקרוב.':'החומרים יעלו כאן בסוף השיעור.';
+  body=`<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--link)"><path d="M3 7h7l2 2h9v11H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><p>${msg}</p></div>`;
+ }
+ const tag=s==='today'?'<span class="tag now">היום</span>':s==='next'?'<span class="tag now">השיעור הבא</span>':s==='past'?'<span class="tag">התקיים</span>':'<span class="tag">טרם התקיים</span>';
+ lessonBox.innerHTML=`<a href="#lessons" class="crumb">→ כל השיעורים</a>
+  <div class="lhead"><span class="n" aria-hidden="true">${l.n}</span><div><h2 id="lessonT" tabindex="-1">שיעור<span class="sr"> ${l.n}</span></h2><p><b>${fmtL(d)}</b> · יום חמישי · 17:30–20:45 · Zoom</p></div></div>
+  <div class="mat"><h3>חומרי השיעור ${tag}</h3>${body}</div>
+  ${rich(l)}
+  <div class="pn">${next?`<a href="#lesson-${next.n}">→ שיעור ${next.n}</a>`:'<span></span>'}${prev?`<a href="#lesson-${prev.n}">שיעור ${prev.n} ←</a>`:'<span></span>'}</div>`;
+ return true;
+};
+
+/* project */
+if(PROJECT.length){document.getElementById('projBody').innerHTML='<div class="mat" style="max-width:none;width:100%"><h3>הנחיות לפרויקט</h3><ul>'+PROJECT.map(m=>`<li><a href="${esc(m.url)}" target="_blank" rel="noopener"><svg width="24" height="24" aria-hidden="true"><use href="#i-${m.type in TYPES?m.type:'file'}"/></svg><span>${esc(m.label||TYPES[m.type]||'קובץ')}</span><span class="sr"> (נפתח בחלון חדש)</span></a></li>`).join('')+'</ul></div>';document.getElementById('projBody').className=''}
+const days=Math.round((parse('2027-02-25')-today)/864e5);
+document.getElementById('countdown').textContent=days>0?`עוד ${days} ימים`:days===0?'ההגשה היום':'מועד ההגשה עבר';
+
+/* neurons */
+const cv=document.getElementById('neuro'),cx=cv.getContext('2d');const hero=document.getElementById('v-home');
+let nodes=[],pulses=[],run=false,raf=0,mouse=null;const dpr=()=>Math.min(devicePixelRatio||1,2);
+const still=()=>root.classList.contains('nm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seed=()=>{const r=hero.getBoundingClientRect();if(!r.width)return;cv.width=r.width*dpr();cv.height=r.height*dpr();cx.setTransform(dpr(),0,0,dpr(),0,0);
+ const N=Math.min(80,Math.round(r.width*r.height/14000));nodes=Array.from({length:N},()=>({x:Math.random()*r.width,y:Math.random()*r.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:1.5+Math.random()*2}))};
+const frame=()=>{const w=cv.width/dpr(),h=cv.height/dpr();cx.clearRect(0,0,w,h);const L=140;const moving=!still();
+ for(const p of nodes){if(moving){
+  if(mouse){const dx=p.x-mouse.x,dy=p.y-mouse.y,dd=Math.hypot(dx,dy);if(dd<160&&dd>1){const f=(160-dd)/160*.6;p.x+=dx/dd*f;p.y+=dy/dd*f}}
+  p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}}
+ if(mouse&&moving){const M=200;for(const p of nodes){const dd=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(dd<M){cx.strokeStyle=`rgba(255,111,89,${(1-dd/M)*.6})`;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(mouse.x,mouse.y);cx.lineTo(p.x,p.y);cx.stroke()}}
+  const g=cx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,90);g.addColorStop(0,'rgba(143,224,200,.18)');g.addColorStop(1,'rgba(143,224,200,0)');cx.fillStyle=g;cx.beginPath();cx.arc(mouse.x,mouse.y,90,0,7);cx.fill();
+  cx.fillStyle='#ff6f59';cx.beginPath();cx.arc(mouse.x,mouse.y,4,0,7);cx.fill()}
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<L){cx.strokeStyle=`rgba(143,224,200,${(1-dd/L)*.28})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();if(moving&&Math.random()<.0009&&pulses.length<14)pulses.push({a,b,t:0})}}
+ for(const p of nodes){cx.fillStyle='rgba(230,245,200,.55)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+ pulses=pulses.filter(q=>q.t<=1&&Math.hypot(q.a.x-q.b.x,q.a.y-q.b.y)<L);
+ for(const q of pulses){q.t+=.02;const x=q.a.x+(q.b.x-q.a.x)*q.t,y=q.a.y+(q.b.y-q.a.y)*q.t;cx.fillStyle='rgba(255,111,89,.9)';cx.beginPath();cx.arc(x,y,3,0,7);cx.fill();cx.fillStyle='rgba(255,111,89,.25)';cx.beginPath();cx.arc(x,y,8,0,7);cx.fill()}
+ if(run&&moving)raf=requestAnimationFrame(frame)};
+const restart=()=>{cancelAnimationFrame(raf);frame()};
+const heroRO=new ResizeObserver(()=>{seed();restart()});heroRO.observe(hero);
+const heroIO=new IntersectionObserver(es=>{run=es[0].isIntersecting;restart()});heroIO.observe(hero);
+const bot=document.querySelector('.bot');
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top};
+ if(!still()&&bot){const b=bot.getBoundingClientRect(),dx=(e.clientX-(b.left+b.width/2))/r.width,dy=(e.clientY-(b.top+b.height/2))/r.height;bot.style.transform=`perspective(400px) rotateY(${dx*30}deg) rotateX(${-dy*30}deg)`}});
+hero.addEventListener('pointerleave',()=>{mouse=null;if(bot)bot.style.transform=''});
+hero.addEventListener('click',e=>{if(still()||e.target.closest('a,button'))return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ for(const p of nodes){const dx=p.x-x,dy=p.y-y,dd=Math.hypot(dx,dy)||1;if(dd<220){p.vx+=dx/dd*.8*(1-dd/220);p.vy+=dy/dd*.8*(1-dd/220)}}
+ setTimeout(()=>nodes.forEach(p=>{p.vx=Math.max(-.4,Math.min(.4,p.vx));p.vy=Math.max(-.4,Math.min(.4,p.vy))}),1500)});
+
+/* site search */
+const IDX=[
+ {t:'שיעורים',s:'כל השיעורים וחומרי השיעור',h:'#lessons',k:'שיעור חומרים מצגת הקלטה קבצים'},
+ {t:'כלים',s:'הכלים שנלמד בקורס',h:'#tools',k:'כלי אפליקציה קישור'},
+ {t:'נהלי הקורס',s:'נוכחות, זום, הקלטות, הגשה',h:'#rules',k:'נהלים חוקים כללים'},
+ {t:'פרויקט גמר',s:'מועד הגשה 25.2.2027',h:'#project',k:'פרויקט הגשה הנחיות גמר מטלה'},
+ {t:'הצהרת נגישות',s:'רכזת נגישות ופרטי קשר',h:'#accessibility',k:'נגישות קורא מסך פנייה'},
+ {t:'נוכחות חובה 85%',s:'נהלי הקורס',h:'#rules',k:'נוכחות היעדרות'},
+ {t:'הלימודים בזום בלבד',s:'נהלי הקורס',h:'#rules',k:'זום zoom קישור מפגש'},
+ {t:'מחשב עם Office',s:'נהלי הקורס',h:'#rules',k:'מחשב אופיס office תוכנות'},
+ {t:'הקלטות עולות ביום ראשון',s:'נהלי הקורס',h:'#rules',k:'הקלטה הקלטות וידאו'},
+ {t:'אין הארכות בהגשה',s:'נהלי הקורס',h:'#rules',k:'הארכה איחור הגשה'},
+ ...real.map(l=>({t:'שיעור '+l.n,s:fmtL(parse(l.date))+(l.materials.length?' · '+l.materials.length+' חומרים':''),h:'#lesson-'+l.n,k:[l.n,fmt(parse(l.date)),fmtL(parse(l.date)),l.summary,...(l.steps||[]).map(x=>x.t+' '+(x.note?x.note.t+' מיומנות skills פלאגין plugin':'')),...(l.links||[]).map(x=>x.name),...(l.timeline||[]).map(x=>x.y+' '+x.t),...l.materials.map(m=>(m.label||'')+' '+(TYPES[m.type]||''))].join(' ')})),
+ ...TOOLS.map(t=>({t:t.name,s:'כלי · '+t.g,h:'#tools',k:t.desc+' '+t.g}))
+];
+const norm=x=>String(x).toLowerCase().replace(/[׳'"״]/g,'').trim();
+const qEl=document.getElementById('q'),hitsEl=document.getElementById('hits'),qClear=document.getElementById('qClear'),hitsMsg=document.getElementById('hitsMsg');
+const doSearch=()=>{const q=norm(qEl.value);qClear.hidden=!q;if(!q){hitsEl.hidden=true;hitsMsg.textContent='';return}
+ const words=q.split(/\s+/);
+ const res=IDX.map(r=>{const hay=norm(r.t+' '+r.s+' '+r.k);let sc=0;for(const w of words){if(!hay.includes(w))return null;sc+=norm(r.t).includes(w)?2:1}return{r,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,8);
+ hitsEl.hidden=false;
+ hitsEl.innerHTML=res.length?res.map(({r})=>`<li><a href="${r.h}"><span>${esc(r.t)}</span><small>${esc(r.s)}</small></a></li>`).join(''):'<li class="none">לא נמצאו תוצאות. נסו מילה אחרת, למשל "שיעור" או "הגשה".</li>';
+ hitsMsg.textContent=res.length?`נמצאו ${res.length} תוצאות`:'לא נמצאו תוצאות'};
+qEl.addEventListener('input',doSearch);
+qEl.addEventListener('keydown',e=>{if(e.key==='Escape'){qEl.value='';doSearch()}else if(e.key==='ArrowDown'){const f=hitsEl.querySelector('a');if(f){e.preventDefault();f.focus()}}else if(e.key==='Enter'){const f=hitsEl.querySelector('a');if(f){e.preventDefault();location.hash=f.getAttribute('href')}}});
+hitsEl.addEventListener('keydown',e=>{const as=[...hitsEl.querySelectorAll('a')],i=as.indexOf(document.activeElement);if(e.key==='ArrowDown'&&i<as.length-1){e.preventDefault();as[i+1].focus()}else if(e.key==='ArrowUp'){e.preventDefault();(i>0?as[i-1]:qEl).focus()}else if(e.key==='Escape'){qEl.focus();qEl.value='';doSearch()}});
+qClear.addEventListener('click',()=>{qEl.value='';doSearch();qEl.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))hitsEl.hidden=true});
+qEl.addEventListener('focus',()=>{if(qEl.value)doSearch()});
+window.addEventListener('hashchange',()=>{qEl.value='';doSearch()});
+
+/* router */
+const views={home:'v-home',tools:'v-tools',lessons:'v-lessons',lesson:'v-lesson',rules:'v-rules',project:'v-project',accessibility:'v-accessibility'};
+const TITLES={home:'אוריינות דיגיטלית',tools:'כלים',lessons:'שיעורים',rules:'נהלי הקורס',project:'פרויקט גמר',accessibility:'הצהרת נגישות'};
+const route=()=>{
+ let h=location.hash.slice(1),v=h,focusId=null;
+ const m=h.match(/^lesson-(\d+)$/);
+ if(m&&renderLesson(+m[1])){v='lesson';focusId='lessonT'}
+ else if(!(h in views)||h==='lesson')v='home';
+ for(const k in views)document.getElementById(views[k]).hidden=k!==v;
+ document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===v||(v==='lesson'&&a.dataset.nav==='lessons');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.title=(v==='lesson'?'שיעור '+m[1]:TITLES[v])+(v==='home'?'':' · אוריינות דיגיטלית');
+ if(v==='home'){drawMap();seed();restart()}
+ window.scrollTo(0,0);
+ if(v!=='home'&&location.hash){const f=document.getElementById(focusId||{lessons:'lessonsH',tools:'toolsH',rules:'rulesH',project:'projH',accessibility:'accH'}[v]);if(f)f.focus({preventScroll:true})}
+};
+window.addEventListener('hashchange',route);
+document.getElementById('brand').addEventListener('click',e=>{e.preventDefault();if(location.hash){history.pushState(null,'',location.pathname+location.search)}route()});
+route();
+
+/* accessibility menu */
+const btn=document.getElementById('a11yOpen');const panel=document.getElementById('a11yPanel');
+const KEY='karinad-digital-literacy-a11y';let pref={fs:100,opts:[]};
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'{}');const f=Number(sv.fs);if(f>=90&&f<=150)pref.fs=Math.round(f/10)*10;if(Array.isArray(sv.opts))pref.opts=sv.opts.filter(o=>['hc','ul','rf','sp','nm','bc'].includes(o))}catch(e){}
+const apply=()=>{root.style.fontSize=pref.fs+'%';document.getElementById('fsVal').textContent=pref.fs+'%';
+ ['hc','ul','rf','sp','nm','bc'].forEach(o=>root.classList.toggle(o,pref.opts.includes(o)));
+ panel.querySelectorAll('[data-opt]').forEach(b=>b.setAttribute('aria-pressed',pref.opts.includes(b.dataset.opt)));
+ try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}
+ drawMap();restart()};
+apply();
+const open=v=>{panel.hidden=!v;btn.setAttribute('aria-expanded',v);if(v)panel.querySelector('button').focus();else btn.focus()};
+btn.addEventListener('click',()=>open(panel.hidden));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
+document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target)){panel.hidden=true;btn.setAttribute('aria-expanded',false)}});
+document.getElementById('fsUp').addEventListener('click',()=>{pref.fs=Math.min(150,pref.fs+10);apply()});
+document.getElementById('fsDown').addEventListener('click',()=>{pref.fs=Math.max(90,pref.fs-10);apply()});
+panel.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.opt;pref.opts=pref.opts.includes(o)?pref.opts.filter(x=>x!==o):[...pref.opts,o];apply()}));
+document.getElementById('a11yReset').addEventListener('click',()=>{pref={fs:100,opts:[]};apply()});
+document.getElementById('a11yStmt').addEventListener('click',()=>{panel.hidden=true;btn.setAttribute('aria-expanded',false)});
+}
+</script>
+</body>
+</html>
